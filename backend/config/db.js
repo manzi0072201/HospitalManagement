@@ -1,10 +1,12 @@
-const mongoose = require ('mongoose')
+const mongoose = require('mongoose')
+
 const connectDB = async () => {
-    try{
-        await mongoose.connect("mongodb://localhost:27017/Renting")
-        console.log('Your Database is connected')
+    try {
+        const conn = await mongoose.connect(process.env.MONGO_URI || "mongodb://localhost:27017/HospitalManagement")
+        console.log(`MongoDB Connected: ${conn.connection.host}`)
     }catch(error){
-        console.log('Error Connecting to database', error.message)
+        console.log(`Error: ${error.message}`)
+        process.exit(1)
     }
 }
 
